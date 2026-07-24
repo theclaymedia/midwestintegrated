@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midwest Integrated Solutions — Comprehensive Security Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#FFFFFF;
+    --red-900:#2B0106;
+    --red-800:#4A0209;
+    --red-700:#6E030B;
+    --red-600:#9C040E;
+    --red-500:#C2121D;
+    --red-400:#DE3A44;
+    --red-100:#FBE7E8;
+    --red-50:#FDF4F4;
+    --ink:#1B1213;
+    --muted:#6E6062;
+    --line:rgba(27,18,19,0.10);
+    --line-light:rgba(255,255,255,0.16);
+    --radius-lg:22px;
+    --radius-md:14px;
+    --shadow: 0 30px 60px -28px rgba(43,1,6,0.45);
+    --ease:cubic-bezier(.22,.9,.3,1);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--white); color:var(--ink);
+    font-family:'Inter', sans-serif; font-size:16px; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  h1,h2,h3,h4{font-family:'Archivo', sans-serif; margin:0; letter-spacing:-0.01em;}
+  p{margin:0;}
+  ul{margin:0; padding:0; list-style:none;}
+  button{font-family:inherit; cursor:pointer; background:none; border:0;}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 32px;}
+  .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:.14em;
+    text-transform:uppercase; font-weight:600;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:15px 28px; border-radius:6px; font-weight:700; font-size:14px;
+    letter-spacing:.03em; text-transform:uppercase;
+    border:1.5px solid transparent;
+    transition:transform .3s var(--ease), box-shadow .3s var(--ease), background .3s, border-color .3s, color .3s;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg, var(--red-500), var(--red-700));
+    color:var(--white);
+    box-shadow:0 16px 30px -14px rgba(156,4,14,0.7);
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 20px 36px -14px rgba(156,4,14,0.85);}
+  .btn-ghost-light{border-color:var(--line-light); color:var(--white);}
+  .btn-ghost-light:hover{border-color:var(--white); transform:translateY(-2px);}
+  .btn-ghost-dark{border-color:var(--line); color:var(--ink);}
+  .btn-ghost-dark:hover{border-color:var(--red-600); color:var(--red-600); transform:translateY(-2px);}
+  .btn-arrow{transition:transform .3s var(--ease);}
+  .btn:hover .btn-arrow{transform:translateX(3px);}
+  :focus-visible{outline:2px solid var(--red-600); outline-offset:3px;}
+
+  /* ---------- TOPBAR + NAV ---------- */
+  .topbar{
+    background:var(--red-900); color:rgba(255,255,255,0.7);
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px;
+  }
+  .topbar .wrap{display:flex; justify-content:space-between; align-items:center; padding:9px 32px;}
+  .topbar a{color:rgba(255,255,255,0.85); transition:color .3s;}
+  .topbar a:hover{color:var(--white);}
+  .topbar-links{display:flex; gap:22px;}
+
+  header.site-nav{
+    position:sticky; top:0; z-index:100;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:16px 32px; max-width:1240px; margin:0 auto; gap:24px;}
+  .brand img{height:90px; width:auto;}
+  .brand-fallback{font-family:'Archivo', sans-serif; font-weight:900; font-size:19px; color:var(--red-600); letter-spacing:-0.01em;}
+  .brand-fallback span{color:var(--ink);}
+  .nav-links{display:flex; align-items:center; gap:2px; flex:1; justify-content:center;}
+  .nav-item{position:relative;}
+  .nav-links > .nav-item > a, .nav-links > .nav-item > button{
+    display:flex; align-items:center; gap:6px;
+    color:var(--ink); font-size:14.5px; font-weight:600;
+    padding:12px 16px; border-radius:8px; transition:background .3s, color .3s;
+  }
+  .nav-links > .nav-item > a:hover, .nav-links > .nav-item > button:hover{background:var(--red-50); color:var(--red-600);}
+  .caret{width:9px; height:9px; border-right:1.6px solid currentColor; border-bottom:1.6px solid currentColor; transform:rotate(45deg); margin-top:-3px; transition:transform .25s;}
+  .nav-item:hover .caret{transform:rotate(225deg); margin-top:3px;}
+  .dropdown{
+    position:absolute; top:100%; left:0; min-width:240px;
+    background:var(--white); border:1px solid var(--line); border-radius:12px;
+    box-shadow:var(--shadow); padding:8px;
+    opacity:0; visibility:hidden; transform:translateY(6px);
+    transition:opacity .25s var(--ease), transform .25s var(--ease), visibility .25s;
+  }
+  .nav-item:hover .dropdown{opacity:1; visibility:visible; transform:translateY(0);}
+  .dropdown a{display:block; padding:10px 14px; border-radius:8px; font-size:14px; color:var(--ink); transition:background .2s, color .2s;}
+  .dropdown a:hover{background:var(--red-50); color:var(--red-600);}
+  .nav-actions{display:flex; align-items:center; gap:16px;}
+  .nav-phone{display:flex; align-items:center; gap:8px; font-weight:700; font-size:14.5px; color:var(--ink);}
+  .nav-phone svg{width:16px; height:16px; color:var(--red-600);}
+  .nav-toggle{display:none; padding:8px; color:var(--ink);}
+  .nav-toggle svg{width:24px; height:24px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    background:
+      radial-gradient(1100px 700px at 78% 8%, rgba(194,18,29,0.55), transparent 60%),
+      radial-gradient(900px 600px at 10% 100%, rgba(110,3,11,0.6), transparent 55%),
+      linear-gradient(160deg, var(--red-900) 0%, #180003 78%);
+    color:var(--white);
+  }
+  .hero-sweep{
+    position:absolute; top:-30%; right:-15%; width:900px; height:900px;
+    background:conic-gradient(from 0deg, transparent 0deg, rgba(255,255,255,0.06) 18deg, transparent 40deg, transparent 360deg);
+    border-radius:50%;
+    animation:sweep 9s linear infinite;
+  }
+  @keyframes sweep{to{transform:rotate(360deg);}}
+  .hero-grid-overlay{
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size:52px 52px;
+    mask-image:radial-gradient(ellipse 900px 500px at 60% 30%, black 0%, transparent 75%);
+  }
+  .hero-inner{
+    position:relative; z-index:2; max-width:760px;
+    padding:120px 0 96px; text-align:left;
+  }
+  .hero-tags{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+  .hero-tags .tag{color:var(--red-400);}
+  .hero-tags .sep{width:4px; height:4px; border-radius:50%; background:var(--red-400);}
+  .hero h1{
+    font-size:clamp(38px, 5vw, 62px); font-weight:800; line-height:1.06;
+    margin-top:22px; max-width:15ch;
+  }
+  .hero h1 .accent{color:var(--red-400);}
+  .hero-sub{margin-top:22px; font-size:17.5px; color:rgba(255,255,255,0.68); max-width:52ch; line-height:1.65;}
+  .hero-ctas{display:flex; gap:16px; margin-top:36px; flex-wrap:wrap;}
+
+  /* ---------- STATUS TICKER (signature) ---------- */
+  .status-bar{background:var(--red-600); border-top:1px solid rgba(255,255,255,0.15); overflow:hidden; position:relative;}
+  .status-bar::before,.status-bar::after{content:"";position:absolute; top:0; bottom:0; width:70px; z-index:2; pointer-events:none;}
+  .status-bar::before{left:0; background:linear-gradient(90deg, var(--red-600), transparent);}
+  .status-bar::after{right:0; background:linear-gradient(270deg, var(--red-600), transparent);}
+  .status-track{display:flex; width:max-content; animation:status-scroll 26s linear infinite;}
+  .status-bar:hover .status-track{animation-play-state:paused;}
+  @keyframes status-scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  .status-item{
+    display:flex; align-items:center; gap:10px; padding:14px 34px;
+    border-right:1px solid rgba(255,255,255,0.18);
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; letter-spacing:.04em;
+    color:rgba(255,255,255,0.92); white-space:nowrap;
+  }
+  .status-item .dot{width:6px; height:6px; border-radius:50%; background:#FFD1D4;}
+  .status-item b{color:var(--white); font-weight:600;}
+
+  /* ---------- SECTIONS GENERIC ---------- */
+  section{padding:104px 0;}
+  .section-head{max-width:660px; margin-bottom:52px;}
+  .section-head .tag{color:var(--red-600);}
+  .section-head h2{font-size:clamp(28px,3.1vw,40px); margin-top:14px; font-weight:800; line-height:1.12;}
+  .section-head p{margin-top:16px; font-size:16px; color:var(--muted);}
+  .section-head.center{margin-left:auto; margin-right:auto; text-align:center;}
+  .light{background:var(--white);}
+  .tint{background:var(--red-50);}
+  .dark{background:var(--red-900); color:var(--white);}
+  .dark .section-head p{color:rgba(255,255,255,0.6);}
+
+  /* ---------- WHY MIS ---------- */
+  .why-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius-lg); overflow:hidden;}
+  .why-card{background:var(--white); padding:34px 28px;}
+  .why-ic{width:44px; height:44px; border-radius:10px; background:var(--red-50); color:var(--red-600); display:flex; align-items:center; justify-content:center; margin-bottom:20px;}
+  .why-ic svg{width:22px; height:22px;}
+  .why-card h3{font-size:16.5px; font-weight:700;}
+  .why-card p{margin-top:10px; font-size:14px; color:var(--muted); line-height:1.6;}
+
+  /* ---------- SERVICES ---------- */
+  .service-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .service-card{
+    position:relative; border-radius:var(--radius-lg); overflow:hidden; height:320px;
+    box-shadow:var(--shadow);
+  }
+  .service-card img{width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease);}
+  .service-card:hover img{transform:scale(1.07);}
+  .service-scrim{position:absolute; inset:0; background:linear-gradient(180deg, rgba(43,1,6,0.05) 30%, rgba(43,1,6,0.92) 100%);}
+  .service-content{position:absolute; left:0; right:0; bottom:0; padding:26px; color:var(--white);}
+  .service-content h3{font-size:20px; font-weight:700;}
+  .service-learn{
+    display:inline-flex; align-items:center; gap:6px; margin-top:12px;
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--red-400); font-weight:600;
+  }
+  .service-card:hover .service-learn{color:#FFB3B8;}
+
+  /* ---------- INDUSTRIES ---------- */
+  .industry-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .industry-card{background:var(--white); border:1px solid var(--line); border-radius:var(--radius-lg); overflow:hidden; transition:transform .35s var(--ease), box-shadow .35s var(--ease);}
+  .industry-card:hover{transform:translateY(-6px); box-shadow:var(--shadow);}
+  .industry-img{height:190px; overflow:hidden;}
+  .industry-img img{width:100%; height:100%; object-fit:cover;}
+  .industry-body{padding:24px;}
+  .industry-body .tag{color:var(--red-600);}
+  .industry-body h3{font-size:18px; margin-top:8px; font-weight:700;}
+  .industry-body p{margin-top:10px; font-size:14px; color:var(--muted); line-height:1.6;}
+
+  /* ---------- DIFFERENTIATORS ---------- */
+  .diff-wrap{display:grid; grid-template-columns:0.85fr 1.15fr; gap:64px; align-items:center;}
+  .diff-img{border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow);}
+  .diff-list{display:grid; grid-template-columns:1fr 1fr; gap:0;}
+  .diff-item{display:flex; gap:14px; padding:20px 0; border-top:1px solid var(--line);}
+  .diff-item:nth-child(odd){padding-right:24px;}
+  .diff-item:nth-child(even){padding-left:24px; border-left:1px solid var(--line);}
+  .diff-check{
+    flex:none; width:28px; height:28px; border-radius:50%; background:var(--red-600); color:var(--white);
+    display:flex; align-items:center; justify-content:center; font-size:13px; margin-top:2px;
+  }
+  .diff-item h4{font-size:15.5px; font-weight:700;}
+  .diff-item p{margin-top:5px; font-size:13.5px; color:var(--muted); line-height:1.55;}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi-scroll{display:flex; gap:20px; overflow-x:auto; padding-bottom:12px; scroll-snap-type:x mandatory; margin:0 -32px; padding-left:32px; padding-right:32px;}
+  .testi-scroll::-webkit-scrollbar{height:6px;}
+  .testi-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.2); border-radius:10px;}
+  .testi-card{
+    flex:none; width:360px; scroll-snap-align:start;
+    background:rgba(255,255,255,0.05); border:1px solid var(--line-light); border-radius:var(--radius-lg);
+    padding:30px;
+  }
+  .testi-card .qm{font-family:'Archivo', sans-serif; font-size:44px; color:var(--red-400); line-height:1; font-weight:800;}
+  .testi-card p{margin-top:6px; font-size:14.5px; color:rgba(255,255,255,0.82); line-height:1.65; min-height:110px;}
+  .testi-who{margin-top:22px; padding-top:16px; border-top:1px solid var(--line-light);}
+  .testi-who strong{display:block; font-size:14px;}
+  .testi-who span{font-size:12.5px; color:rgba(255,255,255,0.5);}
+
+  /* ---------- CTA BAND ---------- */
+  .cta-band{
+    background:linear-gradient(135deg, var(--red-600), var(--red-800));
+    border-radius:var(--radius-lg); padding:64px 56px; color:var(--white);
+    display:flex; align-items:center; justify-content:space-between; gap:40px; flex-wrap:wrap;
+    position:relative; overflow:hidden;
+  }
+  .cta-band::before{content:""; position:absolute; inset:0; background:radial-gradient(600px 300px at 90% 0%, rgba(255,255,255,0.14), transparent 60%);}
+  .cta-band > *{position:relative;}
+  .cta-band h2{font-size:clamp(24px,2.8vw,34px); max-width:18ch; font-weight:800;}
+  .cta-band p{margin-top:12px; max-width:42ch; color:rgba(255,255,255,0.82); font-size:15px;}
+  .cta-actions{display:flex; gap:14px; flex-wrap:wrap;}
+
+  /* ---------- PARTNERS ---------- */
+  .partners-strip{border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:48px 0;}
+  .partners-strip .cap{text-align:center; display:block; margin-bottom:26px; color:var(--muted);}
+  .partner-row{display:flex; flex-wrap:wrap; gap:14px; justify-content:center;}
+  .partner-chip{
+    font-family:'Archivo', sans-serif; font-weight:700; font-size:14px; color:var(--ink);
+    padding:11px 20px; border:1px solid var(--line); border-radius:100px; opacity:.85;
+    transition:border-color .3s, color .3s;
+  }
+  .partner-chip:hover{border-color:var(--red-600); color:var(--red-600);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--red-900); color:rgba(255,255,255,0.62); padding-top:76px;}
+  .footer-top{display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; gap:40px; padding-bottom:52px; border-bottom:1px solid var(--line-light);}
+  .footer-brand img{height:90px; filter:brightness(0) invert(1);}
+  .footer-brand p{margin-top:18px; font-size:14px; max-width:30ch; line-height:1.65;}
+  .footer-addr{margin-top:20px; font-size:14px; line-height:1.8;}
+  .footer-addr a{color:var(--white); font-weight:600;}
+  .footer-social{display:flex; gap:12px; margin-top:22px;}
+  .footer-social a{width:36px; height:36px; border-radius:50%; border:1px solid var(--line-light); display:flex; align-items:center; justify-content:center; transition:border-color .3s, background .3s;}
+  .footer-social a:hover{border-color:var(--red-400); background:rgba(194,18,29,0.2);}
+  .footer-social svg{width:15px; height:15px; fill:currentColor;}
+  .footer-col h5{font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:18px;}
+  .footer-col ul{display:flex; flex-direction:column; gap:12px;}
+  .footer-col a{font-size:14.5px; transition:color .3s;}
+  .footer-col a:hover{color:var(--white);}
+  .footer-bottom{display:flex; justify-content:space-between; align-items:center; padding:24px 0; font-size:12.5px; flex-wrap:wrap; gap:10px;}
+
+  @media (max-width:980px){
+    .topbar{display:none;}
+    .nav-links, .nav-phone{display:none;}
+    .nav-toggle{display:block;}
+    .why-grid{grid-template-columns:1fr 1fr;}
+    .service-grid, .industry-grid{grid-template-columns:1fr 1fr;}
+    .diff-wrap{grid-template-columns:1fr; gap:36px;}
+    .diff-list{grid-template-columns:1fr;}
+    .diff-item:nth-child(even){padding-left:0; border-left:none;}
+    .footer-top{grid-template-columns:1fr 1fr; row-gap:36px;}
+    .cta-band{padding:44px 28px;}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 20px;}
+    section{padding:72px 0;}
+    .why-grid, .service-grid, .industry-grid{grid-template-columns:1fr;}
+    .footer-top{grid-template-columns:1fr;}
+    .hero-inner{padding:88px 0 70px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .status-track{animation:none;}
+    .hero-sweep{animation:none;}
+    *{transition-duration:0.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar-links">
+      <a href="tel:8159338376">815.933.8376</a>
+      <a href="mailto:info@midwestintegrated.com">info@midwestintegrated.com</a>
+    </div>
+    <span>185 E North Street, Bradley, IL 60915</span>
+  </div>
+</div>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <img src="assets/midwest-integrated-solutions-logo.svg" alt="Midwest Integrated Solutions" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <span class="brand-fallback" style="display:none;">MIDWEST <span>INTEGRATED</span></span>
+    </a>
+    <nav class="nav-links">
+      <div class="nav-item"><a href="#top">Home</a></div>
+      <div class="nav-item">
+        <button>Services <span class="caret"></span></button>
+        <div class="dropdown">
+          <a href="#services">Access Control</a>
+          <a href="#services">Alarm Systems</a>
+          <a href="#services">Surveillance Cameras</a>
+          <a href="#services">Healthcare Security Solutions</a>
+          <a href="#services">Panic Button Systems</a>
+          <a href="#services">Service Agreements</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <button>Industries <span class="caret"></span></button>
+        <div class="dropdown">
+          <a href="#industries">Healthcare</a>
+          <a href="#industries">Education</a>
+          <a href="#industries">Hospitality</a>
+          <a href="#industries">Retail</a>
+          <a href="#industries">Corporate</a>
+          <a href="#industries">Industrial</a>
+        </div>
+      </div>
+      <div class="nav-item"><a href="#">Financing</a></div>
+      <div class="nav-item"><a href="#">About Us</a></div>
+    </nav>
+    <div class="nav-actions">
+      <div class="nav-phone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        815.933.8376
+      </div>
+      <a href="#contact" class="btn btn-primary">Get Started</a>
+      <button class="nav-toggle" aria-label="Toggle menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="padding-bottom:0;">
+    <div class="hero-sweep"></div>
+    <div class="hero-grid-overlay"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-tags">
+        <span class="tag">Quality</span><span class="sep"></span>
+        <span class="tag">Integrity</span><span class="sep"></span>
+        <span class="tag">Reliability</span>
+      </div>
+      <h1>We don't just sell products. <span class="accent">We provide solutions.</span></h1>
+      <p class="hero-sub">Access control, surveillance, alarm systems, and panic response — engineered, installed, and supported by a team with 75+ years of combined security experience.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">Get started <span class="btn-arrow">→</span></a>
+        <a href="#services" class="btn btn-ghost-light">See our services</a>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <div class="status-track" id="statusTrack"></div>
+    </div>
+  </section>
+
+  <!-- WHY MIS -->
+  <section class="light">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="tag">Why MIS</div>
+        <h2>Support that's beyond comparison.</h2>
+        <p>From custom design and professional installation to industry-leading training, we're your security partner — our years of experience become your years of experience.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+          <h3>Prompt response</h3>
+          <p>Average phone response within 10 minutes, and less than 4 hours on-site for emergency service.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15a4 4 0 100-8 4 4 0 000 8zM8.5 14.5L6 22l6-3 6 3-2.5-7.5"/></svg></div>
+          <h3>Manufacturer certified</h3>
+          <p>Factory-certified service technicians provide comprehensive support with every call or visit.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h18M7 3v4M17 3v4M5 6h14a2 2 0 012 2v11a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z"/></svg></div>
+          <h3>Service agreements</h3>
+          <p>Superior service agreements that let you budget for security as efficiently as possible.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg></div>
+          <h3>The MIS standard</h3>
+          <p>We deliver the best, most value-added solution in the industry — setting the standard as we go.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="tint">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="tag">Services</div>
+        <h2>A complete security system, under one roof.</h2>
+        <p>We work with a wide variety of products and systems to meet every security need — designed, installed, and serviced by our own team.</p>
+      </div>
+      <div class="service-grid">
+        <a class="service-card" href="#">
+          <img src="https://midwestintegrated.com/wp-content/uploads/2019/06/access-control-e1560868265661.jpg" alt="Access control system">
+          <div class="service-scrim"></div>
+          <div class="service-content"><h3>Access Control</h3><span class="service-learn">Learn more →</span></div>
+        </a>
+        <a class="service-card" href="#">
+          <img src="https://midwestintegrated.com/wp-content/uploads/2019/08/Alarm-system-2.jpg" alt="Alarm system">
+          <div class="service-scrim"></div>
+          <div class="service-content"><h3>Alarm Systems</h3><span class="service-learn">Learn more →</span></div>
+        </a>
+        <a class="service-card" href="#">
+          <img src="https://midwestintegrated.com/wp-content/uploads/2019/08/Surveillance-1.png" alt="Surveillance camera">
+          <div class="service-scrim"></div>
+          <div class="service-content"><h3>Surveillance Cameras</h3><span class="service-learn">Learn more →</span></div>
+        </a>
+        <a class="service-card" href="#">
+          <img src="https://midwestintegrated.com/wp-content/uploads/2020/06/shutterstock_1301647936-1.jpg" alt="Healthcare security solutions">
+          <div class="service-scrim"></div>
+          <div class="service-content"><h3>Healthcare Security</h3><span class="service-learn">Learn more →</span></div>
+        </a>
+        <a class="service-card" href="#">
+          <img src="https://midwestintegrated.com/wp-content/uploads/2019/08/panic-alarm-systems-1.png" alt="Panic button system">
+          <div class="service-scrim"></div>
+          <div class="service-content"><h3>Panic Button Systems</h3><span class="service-learn">Learn more →</span></div>
+        </a>
+        <a class="service-card" href="#">
+          <img src="https://midwestintegrated.com/wp-content/uploads/2019/08/Service-Agreement.jpg" alt="Service and installation van">
+          <div class="service-scrim"></div>
+          <div class="service-content"><h3>Service Agreements</h3><span class="service-learn">Learn more →</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section id="industries" class="light">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="tag">Industry solutions</div>
+        <h2>Built for the way your industry actually works.</h2>
+        <p>From healthcare to education, we provide a comprehensive suite of products and services shaped to each industry's real risks.</p>
+      </div>
+      <div class="industry-grid">
+        <div class="industry-card">
+          <div class="industry-img"><img src="https://midwestintegrated.com/wp-content/uploads/2019/08/corporate-cropped.jpg" alt="Corporate office"></div>
+          <div class="industry-body">
+            <div class="tag">Corporate</div>
+            <h3>Protect your people and your business</h3>
+            <p>We partner with corporate clients to protect organizations and employees, so they can stay focused on what matters most.</p>
+          </div>
+        </div>
+        <div class="industry-card">
+          <div class="industry-img"><img src="https://midwestintegrated.com/wp-content/uploads/2019/08/education-cropped.jpg" alt="Education campus"></div>
+          <div class="industry-body">
+            <div class="tag">Education</div>
+            <h3>Safer campuses, K-12 through higher ed</h3>
+            <p>We're always refining prevention and reaction so students and faculty can focus on learning.</p>
+          </div>
+        </div>
+        <div class="industry-card">
+          <div class="industry-img"><img src="https://midwestintegrated.com/wp-content/uploads/2019/08/healthcare-cropped.jpg" alt="Healthcare facility"></div>
+          <div class="industry-body">
+            <div class="tag">Healthcare</div>
+            <h3>Security that supports a healing environment</h3>
+            <p>Keep patients, staff, visitors, and vendors safe — and ask how we can help improve your HCAHPS scores.</p>
+          </div>
+        </div>
+        <div class="industry-card">
+          <div class="industry-img"><img src="https://midwestintegrated.com/wp-content/uploads/2019/08/hospitality-cropped.jpg" alt="Hospitality venue"></div>
+          <div class="industry-body">
+            <div class="tag">Hospitality</div>
+            <h3>Great service, without compromising safety</h3>
+            <p>Including panic button systems that locate employees fast when immediate response is required.</p>
+          </div>
+        </div>
+        <div class="industry-card">
+          <div class="industry-img"><img src="https://midwestintegrated.com/wp-content/uploads/2019/08/industrial-cropped.jpg" alt="Industrial facility"></div>
+          <div class="industry-body">
+            <div class="tag">Industrial</div>
+            <h3>Structural and perimeter security that scales</h3>
+            <p>Site security, intrusion detection, license-plate and facial recognition, and forced-entry-delay window film.</p>
+          </div>
+        </div>
+        <div class="industry-card">
+          <div class="industry-img"><img src="https://midwestintegrated.com/wp-content/uploads/2019/08/retail-cropped.jpg" alt="Retail store"></div>
+          <div class="industry-body">
+            <div class="tag">Retail</div>
+            <h3>Cut losses without slowing down the floor</h3>
+            <p>Alarm systems, surveillance, and point-of-sale security — with 24/7/365 monitoring available.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIATORS -->
+  <section class="tint">
+    <div class="wrap diff-wrap">
+      <div class="diff-img">
+        <img src="https://midwestintegrated.com/wp-content/uploads/2019/08/main-page-image-next-to-7-checkmarks.png" alt="Security technician at work">
+      </div>
+      <div>
+        <div class="section-head" style="margin-bottom:30px;">
+          <div class="tag">What sets us apart</div>
+          <h2>Seven reasons clients stay with MIS.</h2>
+        </div>
+        <div class="diff-list">
+          <div class="diff-item"><div class="diff-check">✓</div><div><h4>Listening</h4><p>We define ourselves by our ability to listen and understand your objectives.</p></div></div>
+          <div class="diff-item"><div class="diff-check">✓</div><div><h4>Quality</h4><p>We choose the best products and manufacturers with superior support.</p></div></div>
+          <div class="diff-item"><div class="diff-check">✓</div><div><h4>Value</h4><p>We match solutions to your timelines, budget, and expectations.</p></div></div>
+          <div class="diff-item"><div class="diff-check">✓</div><div><h4>Expertise</h4><p>A dedicated staff, trained and certified on everything we sell.</p></div></div>
+          <div class="diff-item"><div class="diff-check">✓</div><div><h4>Service</h4><p>24/7/365 service agreements — no more after-hours emergency charges.</p></div></div>
+          <div class="diff-item"><div class="diff-check">✓</div><div><h4>Training</h4><p>We make sure your team knows how to use their systems properly.</p></div></div>
+          <div class="diff-item" style="grid-column:1/-1; border-left:none; padding-left:0;"><div class="diff-check">✓</div><div><h4>Warranty</h4><p>A full one-year parts and labor warranty, with free preventive maintenance included.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="dark">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="tag" style="color:var(--red-400);">Don't just take our word for it</div>
+        <h2>Trusted by the teams who can't afford to guess.</h2>
+      </div>
+    </div>
+    <div class="testi-scroll">
+      <div class="testi-card">
+        <div class="qm">"</div>
+        <p>Thank you for always providing timely and reliable service and advice to our district. You have an exceptional team, and it's always a pleasure to work with you.</p>
+        <div class="testi-who"><strong>Riley Andriano</strong><span>Director of Operations, Iroquois County CUSD 9</span></div>
+      </div>
+      <div class="testi-card">
+        <div class="qm">"</div>
+        <p>Without the trust and support MIS gave us over eighteen months, we wouldn't be experiencing the growth and success we are today.</p>
+        <div class="testi-who"><strong>Mark de Souza</strong><span>C.E.O., Revolution Enterprises</span></div>
+      </div>
+      <div class="testi-card">
+        <div class="qm">"</div>
+        <p>High service and attention to detail. Timely service with great follow-up, every time.</p>
+        <div class="testi-who"><strong>Marcus Johnson</strong><span>Director of Security Services, OSF Heart of Mary Medical Center</span></div>
+      </div>
+      <div class="testi-card">
+        <div class="qm">"</div>
+        <p>MIS has a thorough knowledge of the safety and security market — access control, video surveillance, and unique communications, they can do it all.</p>
+        <div class="testi-who"><strong>John Von Thaden</strong><span>Managing Partner, Apprize Solutions</span></div>
+      </div>
+      <div class="testi-card">
+        <div class="qm">"</div>
+        <p>Our maintenance staff let me know how easy it was to work with the team. Everything went smoothly and the system works great.</p>
+        <div class="testi-who"><strong>Leslie Schattauer</strong><span>Chief Engagement Officer, SMSSI</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" class="light">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Contact us today for your free evaluation.</h2>
+          <p>Our owners have a combined 75+ years' experience in security management. Let our team help you protect your people, your property, and your community.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="#" class="btn" style="background:var(--white); color:var(--red-700); box-shadow:0 16px 30px -14px rgba(0,0,0,0.35);">Get started <span class="btn-arrow">→</span></a>
+          <a href="tel:8159338376" class="btn btn-ghost-light">Call 815.933.8376</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section class="partners-strip" style="padding:0 0 0 0;">
+    <div class="wrap">
+      <span class="tag cap">Authorized &amp; preferred partners</span>
+      <div class="partner-row">
+        <span class="partner-chip">Amazon Key</span>
+        <span class="partner-chip">Avigilon</span>
+        <span class="partner-chip">Axis Communications</span>
+        <span class="partner-chip">Eagle Eye Networks</span>
+        <span class="partner-chip">guardRFID</span>
+        <span class="partner-chip">Salient Systems</span>
+        <span class="partner-chip">S2 Security</span>
+        <span class="partner-chip">Talkaphone</span>
+        <span class="partner-chip">bAlert</span>
+        <span class="partner-chip">TraknProtect</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/midwest-integrated-solutions-logo.svg" alt="Midwest Integrated Solutions" onerror="this.style.display='none'">
+        <p>Comprehensive security solutions — access control, surveillance, alarms, and panic response — backed by a team that answers.</p>
+        <div class="footer-addr">185 E North Street<br>Bradley, IL 60915<br><a href="tel:8159338376">815.933.8376</a></div>
+        <div class="footer-social">
+          <a href="https://twitter.com/mis4security" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M22 5.9c-.7.3-1.5.6-2.3.7.8-.5 1.5-1.3 1.8-2.2-.8.5-1.6.8-2.6 1-1.5-1.6-4-1.7-5.6-.2-1 .9-1.4 2.3-1.2 3.6-3.3-.2-6.2-1.7-8.2-4.2-.3.6-.5 1.3-.5 2 0 1.4.7 2.6 1.8 3.3-.6 0-1.2-.2-1.8-.5v.1c0 1.9 1.4 3.5 3.2 3.9-.3.1-.7.1-1.1.1-.3 0-.5 0-.8-.1.5 1.6 2 2.7 3.8 2.8-1.4 1.1-3.1 1.7-5 1.7-.3 0-.6 0-1-.1 1.8 1.2 4 1.8 6.3 1.8 7.5 0 11.6-6.2 11.6-11.6v-.5c.8-.6 1.5-1.3 2-2.1z"/></svg></a>
+          <a href="https://www.facebook.com/MidwestIntegrated/" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></a>
+          <a href="https://www.linkedin.com/company/midwest-integrated" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2.05 3.76-2.05 4.02 0 4.76 2.65 4.76 6.1V21h-4v-5.6c0-1.35-.02-3.08-1.88-3.08-1.88 0-2.17 1.47-2.17 2.98V21h-4z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Access Control</a></li>
+          <li><a href="#services">Alarm Systems</a></li>
+          <li><a href="#services">Surveillance Cameras</a></li>
+          <li><a href="#services">Healthcare Security</a></li>
+          <li><a href="#services">Panic Button Systems</a></li>
+          <li><a href="#services">Service Agreements</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Industries</h5>
+        <ul>
+          <li><a href="#industries">Healthcare</a></li>
+          <li><a href="#industries">Education</a></li>
+          <li><a href="#industries">Hospitality</a></li>
+          <li><a href="#industries">Retail</a></li>
+          <li><a href="#industries">Corporate</a></li>
+          <li><a href="#industries">Industrial</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">Financing</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#contact">Get Started</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Midwest Integrated Solutions. Contractor Agency License # 127-001316.</span>
+      <span>Bradley, IL</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const toggle = document.querySelector('.nav-toggle');
+  const links = document.querySelector('.nav-links');
+  toggle.addEventListener('click', () => {
+    const open = links.style.display === 'flex';
+    links.style.display = open ? 'none' : 'flex';
+    links.style.cssText += open ? '' : 'position:absolute; top:70px; left:20px; right:20px; flex-direction:column; align-items:stretch; background:#fff; padding:14px; border-radius:12px; box-shadow:0 20px 40px -20px rgba(0,0,0,0.3); z-index:50;';
+  });
+
+  // Status ticker content, duplicated for seamless loop
+  const stats = [
+    'AVG PHONE RESPONSE — <b>10 MIN</b>',
+    'ON-SITE EMERGENCY — <b>&lt; 4 HRS</b>',
+    'SERVICE COVERAGE — <b>24/7/365</b>',
+    'WARRANTY — <b>1 YR PARTS &amp; LABOR</b>',
+    'FACTORY-CERTIFIED TECHNICIANS',
+    'COMBINED OWNER EXPERIENCE — <b>75+ YEARS</b>',
+  ];
+  const track = document.getElementById('statusTrack');
+  const build = () => stats.map(s => `<div class="status-item"><span class="dot"></span>${s}</div>`).join('');
+  track.innerHTML = build() + build();
+</script>
+
+</body>
+</html>
